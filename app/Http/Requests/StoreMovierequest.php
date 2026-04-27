@@ -5,21 +5,13 @@ namespace App\Http\Requests;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class StoreMovierequest extends FormRequest
+class StoreMovieRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
-    public function authorize(): bool
+    public function authorize()
     {
         return true;
     }
 
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
-     */
     public function rules()
     {
         return [
@@ -29,7 +21,7 @@ class StoreMovierequest extends FormRequest
             'sinopsis' => 'required|string',
             'tahun' => 'required|integer',
             'pemain' => 'required|string',
-            'foto sampul' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'foto_sampul' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ];
     }
 }
